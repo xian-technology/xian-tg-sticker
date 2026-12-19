@@ -1,9 +1,10 @@
 Xian-Technology  /  Ronin
 30 animated Telegram video stickers
+https://t.me/addstickers/Xian_Technology
 
 The Stickers folder contains 30 transparent, silent VP9 WebM files. Open Preview/Preview.mp4 to watch the set together or Preview/Contact-sheet.png to see the key poses. The dark background appears only in the previews.
 
-To publish from your own account, open https://t.me/Stickers and create a video sticker pack with /newvideo. Send each WebM as a file, choose an emoji when prompted, then use /publish after the last sticker. The list below follows the preview from left to right, row by row. The emoji are suggestions.
+To publish from your own account, open https://t.me/Stickers and create a video sticker pack with /newvideo. Send each WebM as a file, choose an emoji when prompted, then use /publish after the last sticker. The list below follows the preview from left to right, row by row. The emoji match the published pack.
 
 😉   01-Wink.webm
 ☕   02-GM.webm

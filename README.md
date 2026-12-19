@@ -2,13 +2,13 @@
 
 **30 animated Telegram stickers starring Ronin**, Xian’s black viper in a vermilion scarf. Start the day with a coffee, grab the popcorn when a debate breaks out, or celebrate a successful build.
 
-[Download the sticker pack](https://github.com/xian-technology/xian-tg-sticker/releases/latest/download/Xian-Technology.zip) · [Watch the full preview](Preview/Preview.mp4) · [See the still gallery](Preview/Contact-sheet.png)
+**[Add all 30 stickers on Telegram](https://t.me/addstickers/Xian_Technology)** · [Download the sticker pack](https://github.com/xian-technology/xian-tg-sticker/releases/latest/download/Xian-Technology.zip) · [Watch the full preview](Preview/Preview.mp4) · [See the still gallery](Preview/Contact-sheet.png)
 
 ![Ronin animates all 30 reactions, from a playful wink to the two Xian logo reveals.](Preview/Preview.gif)
 
 ## Find a reaction
 
-Select a reaction to open its WebM file. The numbers follow the gallery from left to right, one row at a time. The [emoji guide](Emoji-guide.txt) pairs each file with a suggested Telegram shortcut.
+Select a reaction to open its WebM file. The numbers follow the gallery from left to right, one row at a time. The [emoji guide](Emoji-guide.txt) pairs each file with its Telegram emoji.
 
 | 01–10 | 11–20 | 21–30 |
 | --- | --- | --- |
