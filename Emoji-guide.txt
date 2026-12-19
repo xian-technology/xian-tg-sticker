@@ -1,0 +1,39 @@
+Xian-Technology  /  Ronin
+30 animated Telegram video stickers
+
+The Stickers folder contains 30 transparent, silent VP9 WebM files. Open Preview/Preview.mp4 to watch the set together or Preview/Contact-sheet.png to see the key poses. The dark background appears only in the previews.
+
+To publish from your own account, open https://t.me/Stickers and create a video sticker pack with /newvideo. Send each WebM as a file, choose an emoji when prompted, then use /publish after the last sticker. The list below follows the preview from left to right, row by row. The emoji are suggestions.
+
+😉   01-Wink.webm
+☕   02-GM.webm
+😴   03-GN.webm
+😂   04-LOL.webm
+😍   05-Love.webm
+😭   06-Sobbing.webm
+😡   07-Rage.webm
+😱   08-Shocked.webm
+🤦   09-Facepalm.webm
+🙄   10-Side-Eye.webm
+🤔   11-Thinking.webm
+😰   12-Panic.webm
+😎   13-Deal-With-It.webm
+🔥   14-This-Is-Fine.webm
+🚀   15-LFG.webm
+📈   16-Bullish.webm
+📉   17-Rekt.webm
+💎   18-Diamond-Hands.webm
+🍿   19-Popcorn.webm
+✅   20-Yes.webm
+❌   21-Nope.webm
+🫡   22-Respect.webm
+😊   23-Shy.webm
+😘   24-Kiss.webm
+🤯   25-Mind-Blown.webm
+🥳   26-Party.webm
+⏳   27-Waiting.webm
+💻   28-Builder.webm
+🔴   29-Xian-Seal.webm
+⚡   30-Xian-Monogram.webm
+
+29 uses Xian’s red website seal. 30 uses the charcoal GitHub profile mark.
