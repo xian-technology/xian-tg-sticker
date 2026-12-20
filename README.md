@@ -1,6 +1,8 @@
 # Xian-Technology
 
-**30 animated Telegram stickers starring Ronin**, Xian’s black viper in a vermilion scarf. Start the day with a coffee, grab the popcorn when a debate breaks out, or celebrate a successful build.
+**30 animated Telegram stickers starring Ronin**, Xian’s black viper in a vermilion scarf. Watch him reach for coffee, lose it laughing, or celebrate a successful build.
+
+The second edition uses **24 drawings per reaction**. Follow the tears as they arc through the air in LOL, the flames as they turn to steam in Rage, and the little flash that follows a wink.
 
 **[Add all 30 stickers on Telegram](https://t.me/addstickers/Xian_Technology)** · [Download the sticker pack](https://github.com/xian-technology/xian-tg-sticker/releases/latest/download/Xian-Technology.zip) · [Watch the full preview](Preview/Preview.mp4) · [See the still gallery](Preview/Contact-sheet.png)
 
@@ -32,16 +34,18 @@ Select a reaction to open its WebM file. The numbers follow the gallery from lef
 
 ## Using the files
 
-The [Stickers folder](Stickers/) contains the 30 individual uploads. Each file is a transparent, silent **512 × 512 VP9 WebM** at 24 fps. Most loops last two seconds. Good night lasts 2.5 seconds so the sleep bubble has time to grow and pop. The dark background appears only in the gallery and preview video.
+The [Stickers folder](Stickers/) contains the 30 individual uploads. Each file is a transparent, silent **512 × 512 VP9 WebM** at 24 fps. Most loops last two seconds. Good night lasts 2.5 seconds so the sleep bubble has time to grow and pop. The dark background appears only in the previews. The [first edition](https://github.com/xian-technology/xian-tg-sticker/releases/tag/v1.0.0) is still available.
 
 To create a pack from these files, open Telegram’s [verified @Stickers bot](https://t.me/Stickers), choose the video sticker option, and follow the prompts. Send the WebMs as files in numerical order, pairing each one with an emoji. The bot asks for a display title and a unique short name for the share link. See [Telegram’s sticker guide](https://core.telegram.org/stickers#video-stickers) for the upload requirements.
 
 ## How Ronin moves
 
-Each reaction starts with six illustrated poses. Read the [source sheets](Source/Sheets/) across the top row, then the bottom row. The timing varies by expression. The wink repeats the tongue flick, for example, while the side-eye holds the stare.
+Each [source sheet](Source/Sheets/) contains 24 drawings in four columns and six rows. Read across each row from the top left. The animation holds some poses longer than others, giving Ronin time to wind up before a quick movement. The group preview fits Good Night into two seconds so the grid loops together.
 
-<img src="Source/Sheets/01-Wink.png" width="600" alt="Six poses showing Ronin dipping his head, winking, flicking his tongue and settling back into a smile">
+**Wink, from the first blink to the last glint**
 
-The [production notes](Source/Production.txt) include the ImageGen prompts, frame timings and finishing steps. The [validation report](Source/QA.csv) records the final file sizes, duration, frame counts and visible bounds. When changing a sticker, check the loop on both light and dark backgrounds and keep its filename consistent across the artwork and emoji guide.
+<img src="Source/Sheets/01-Wink.png" width="480" alt="Twenty-four drawings of Ronin blinking, flicking his tongue, winking and returning to a smile">
+
+The [production notes](Source/Production.txt) include the ImageGen prompts, frame timings and finishing steps. The [validation report](Source/QA.csv) records the final file sizes, duration, frame counts and transparent margins. When changing a sticker, check the loop on both light and dark backgrounds and keep its filename consistent across the artwork and emoji guide.
 
 [MIT license](LICENSE) · [Xian Technology](https://github.com/xian-technology)
