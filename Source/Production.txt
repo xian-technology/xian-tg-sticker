@@ -1,141 +1,174 @@
-Xian Ronin  /  Art and motion notes
+Xian Technology  /  Ronin  /  Second edition
 
-The original wink established the black scales, white jaw and red scarf. The built-in ImageGen tool generated one six-pose RGBA sheet per reaction. The approved wink was the character reference for the other 29 sheets. Read each sheet across its first row and then its second. The timing notation uses pose indices 0 through 5 followed by the number of frames held at 24 fps.
+Art and timing
+
+Each transparent sheet contains 24 animation drawings, read left to right in four columns and six rows. The top and bottom halves correspond to two ImageGen passes. Each pass used the matching six-pose artwork from the first edition as a reference.
+https://github.com/xian-technology/xian-tg-sticker/tree/b4f8fcf/Source/Sheets
+
+Each list below gives the number of 24 fps video frames spent on each drawing, in playback order. All clips run for 48 frames except Good Night, which runs for 60. Rekt plays drawings 1–9, 13, 10–12 and 14–24 in that order to group the impact and let the circling stars fade. Waiting follows the sheet, then returns through drawings 9, 7, 5, 3 and 2 as the head lifts. All other clips follow sheet order.
 
 Production log
-1. Matched the GitHub avatar and the website seal against the project artwork to preserve the two official treatments. Website source https://github.com/xian-technology/xian-technology-web/blob/5400e96798cdd150223344d838da7397ddb579fd/assets/favicon.svg and GitHub source https://github.com/xian-technology
-2. Generated 29 new reaction sheets from the selected Ronin design. Measured transparent margins and registered the body across each set of six poses. Adjusted placement for rocket movement and isolated the flames and green chart glow.
-3. Rendered with FFmpeg using a white contour for contrast on dark chats. Composited the red site seal on 29 and the charcoal GitHub avatar with rounded corners on 30. The master PNGs precede these finishing steps.
-4. Encoded silent VP9 video stickers with alpha. Adjusted compression for the rocket and crash reactions. Reviewed the six poses of each encoded sticker against alternating light and dark backgrounds.
-5. Validated file dimensions, duration, frame rate, size, stream count, alpha bounds and motion in decoded frames. QA.csv contains the per-file measurements.
-6. Made the synchronized group preview and the still contact sheet. The goodnight loop takes 2.5 seconds in Telegram and plays in two seconds in the group preview.
 
-Original ImageGen prompt for 01
-Use case: illustration-story. A professional Japanese 2D animator's clean production sprite sheet for ONE original animated Telegram sticker, showing SIX sequential hand-drawn animation cels of the SAME limbless SNAKE. Transparent RGBA background. Landscape 3:2 sheet, perfectly regular invisible grid THREE columns by TWO rows. Each of six equal square cells contains ONE centered complete full-body snake with white die-cut keyline, entirely inside its square with a safe transparent margin on all four sides. Absolutely no visible grid, numbers, labels, text, letters, brand logos, scenery, ground shadows, or watermarks. All six cels MUST be the EXACT SAME character at the same scale, camera locked, coiled base contact point fixed centered at 87% height of each cell. Each cel has an identical low single knotted coil with tail tip curving up on viewer's RIGHT and one head rising out in front. Emphasize a LARGE expressive face in three-quarter view facing slightly left, looking at the viewer. No limbs, ears, hair, horns or wings. Color art direction: Xian's ink black #0D0D0F, warm rice-paper white #FBFBFA and brilliant vermilion seal red #E0341A with sparse cool grey cel shadow.
-ACTION in reading order: a mischievous confident 'gotcha' wink and forked tongue flick. Real pose changes for an anime loop. Top left 1: alert, both eyes open, small knowing closed smile. Top middle 2: dips head low, neck compresses, BOTH eyes squeezed shut in anticipation. Top right 3: springs tall, head tilts, viewer-left eye winks SHUT, other eye open, grin, short red forked tongue poking out. Bottom left 4: punchline pose: cheeky WINK, one eye shut, other eye wide and bright, long red forked tongue extended sideways, a bold red four-point glint next to the winking eye. Bottom middle 5: still winking, tongue retracts halfway, smaller red glint breaking into two near cheek. Bottom right 6: settles, both eyes open again, a satisfied little smirk, tongue hidden. Keep the snout and eyes beautifully drawn and each silhouette clearly separated.
-Style B: Ronin. Cool shonen anime black viper with striking red slit-pupil anime eyes, sharp angular expressive brow, white jaw and white belly scutes, an iconic vermilion ninja scarf tied around neck with two short pointed tails streaming behind to right, subtly fluttering from cel to cel. Intense and stylish cocky rival energy, gorgeous tapered graphic manga inking, angular folding scarf, broad jet black shapes with decisive white rim highlights and grey facets, sharp vector cel animation polish, compact and incredibly readable. Pure snake head, no human features, no hair.
+1. Kept the approved exports for Wink, LOL and Rage. Drew two twelve-pose sequences for each remaining reaction, following the original expressions, props and scarf design.
+2. Measured transparent margins and registered the body at the coil. The rocket uses the cell center. Party uses the coil position from the clear drawings so stray confetti cannot shift the snake.
+3. Scaled the drawings proportionally and added a seven-pixel white contour at 512 pixels for dark chat backgrounds.
+4. Composited the official website seal on 29 and the GitHub avatar on 30. The badge appears over the lower left coil from drawing 9 through drawing 23. Its width in pixels follows the sequence 30, 73, 125, 170, 182, 174, 166, 166, 166, 166, 166, 154, 124, 80, 40. The artwork sheets precede the badge and outline passes. The source files are xian-seal.svg and xian-profile.jpg.
+5. Encoded silent VP9 with alpha using FFmpeg and libvpx-vp9. Adjusted compression per sticker to stay below 256,000 bytes. Decoded the finished videos for timing, visible motion, size and alpha checks. The transparent margin in QA.csv is the smallest distance from an edge to a pixel whose decoded alpha exceeds 100 on a 0–255 scale.
+6. Rendered the previews from the same WebMs. The grid fits Good Night into two seconds for synchronization. The MP4 repeats five times.
 
-Shared ImageGen direction for 02–30
-Use case: identity-preserve. Image 1 is the approved original Ronin design and sprite sheet layout reference. Draw a NEW animation sprite sheet of the same character performing ONLY the following new action. Replace all the previous poses and expressions completely. Preserve the exact model design, proportions, scarf, eyes, bold graphic linework and polished shonen anime production style shown. Use case: illustration-story. A professional Japanese 2D animator's clean production sprite sheet for ONE original animated Telegram sticker, showing SIX sequential hand-drawn animation cels of the SAME limbless SNAKE. Transparent RGBA background. Landscape 3:2 sheet, perfectly regular invisible grid THREE columns by TWO rows. Each of six equal square cells contains ONE centered complete full-body snake without extra border, entirely inside its square with a safe transparent margin on all four sides. Absolutely no visible grid, numbers, labels, text, letters, brand logos, scenery, ground shadows, or watermarks. All six cels MUST be the EXACT SAME character at the same scale, camera locked, coiled base contact point fixed centered at 92% height of each cell. Each cel has an identical low single knotted coil with tail tip curving up on viewer's RIGHT and one head rising out in front. Emphasize a LARGE expressive face in three-quarter view facing slightly left, looking at the viewer. No limbs, ears, hair, horns or wings. Color art direction: Xian's ink black #0D0D0F, warm rice-paper white #FBFBFA and brilliant vermilion seal red #E0341A with sparse cool grey cel shadow.
-Style B: Ronin. Cool shonen anime black viper with striking red slit-pupil anime eyes, sharp angular expressive brow, white jaw and white belly scutes, an iconic vermilion ninja scarf tied around neck with two short pointed tails streaming behind to right, subtly fluttering from cel to cel. Intense and stylish cocky rival energy, gorgeous tapered graphic manga inking, angular folding scarf, broad jet black shapes with decisive white rim highlights and grey facets, sharp vector cel animation polish, compact and incredibly readable. Pure snake head, no human features, no hair. All six illustrations must be separated by clear TRANSPARENT GUTTERS. Keep each whole silhouette with effects in the middle 88 percent of its cell. No cropping. New reaction in six sequential key poses, read from top left in row order, three across then three across:
+ImageGen shared prompt
 
-Individual action prompts and timing
+Use case: identity-preserve. Draw a smooth in-between animation sequence for ONE premium anime Telegram sticker. The uploaded image is the approved original Ronin design and keyframe reference. CHANGE THE GRID FROM REFERENCE. EXACTLY TWELVE new sequential animation cels on a landscape 4:3 sheet in a strict FOUR COLUMNS x THREE ROWS invisible grid. Four poses per row, three rows. Transparent RGBA background. Each equal square cell contains the same complete coiled limbless snake in the center, with a transparent 5 percent margin all around. Each drawing only slightly different from its previous neighbor. Advance the motion a little in EVERY cell as in traditional Japanese animation. Lock the camera. The black bottom coil and tail stay perfectly still, same shape and width, centered horizontally with base on the same baseline 92% down each square, while neck, head, mouth, eyes, scarf and effects animate. Preserve head size and exact proportions across all frames. No numbers, lettering, grid lines, shadow, background, border or panels. No text. Entirely separate silhouettes, no cropped poses or touching edges.
+Character model: the exact same cool black anime viper with white jaw, white segmented belly, two large red slit pupil eyes, faceted gray highlights on black head and body, bold scarlet ninja scarf with two short pointed tails floating to the right, no arms or legs. Keep the angular bold ink contours and clean flat cel colors from the reference. Do NOT change designs. Subtle delayed secondary animation on the scarf as the head moves. This is a sequence of animation inbetweens, NOT different reactions. Read in row order from top left.
+
+Animation direction and frame holds
+
 01-Wink
-Cheeky wink and double tongue flick
-0x11 1x4 2x3 3x7 4x3 3x5 4x4 5x11
+WINK part A. The lead-in to one cheeky wink and tongue flick. Top four poses: start as the open-eyed, confident closed smile upper left of reference. Lower eyelids gradually while the head dips a little more in each pose. Middle four poses: chin progressively dips down deeper, eyelids close all the way into both eyes shut like upper center of reference, neck scrunches then begins to spring back up. Bottom four: smoothly raise the head with left eye still winking, right eye opens, mischievous grin, tiny red forked tongue starts to peek out a bit further per frame. End like the upper RIGHT pose of reference with one eye open and short tongue. No glints yet.
+WINK part B. Start at the reference upper RIGHT pose, winking with viewer-left eye shut and other red eye open, short red forked snake tongue just showing from cheeky grin. Top four: wink held, tilt head smoothly as tongue extends progressively towards viewer left, a little red glint begins near the winking eye. Middle four: tongue extended all the way as in lower LEFT pose of reference, tip flicks up and down in an arc over successive drawings, a red four-point glint flashes then splits into two smaller glints. Bottom four: tongue progressively retracts into smile, glints shrink to nothing, wink opens slowly, head eases back to original confident open-eyed smile top left in reference. Keep the viewer-right eye open throughout.
+2 2 2 2 2 2 2 2 2 2 2 2 1 2 2 2 3 2 2 2 2 2 2 2
 
 02-GM
-GOOD MORNING. A white steaming coffee mug with a bold red sun disk sits nestled on the left of the coil in all frames. 1 sleepy half-lidded eyes. 2 lowers head to rim. 3 eyes closed, drinking. 4 springs up wide-eyed and happy with golden morning sun rays. 5 beaming smile, steam curls up. 6 relaxed refreshed smile.
-0x7 1x4 2x10 3x6 4x10 5x11
+PART A. white coffee mug with red dot on left and drifting steam throughout. Start like reference upper left: sleepy half-open eyes by steaming coffee. Top four frames: slowly lowers face to white cup with red dot, sleepy blink. Middle four: dips snout into mug, gently sips, closes eyes. Bottom four: springs awake, rising, red eyes brighten, mouth opens. End like the reference bottom left.
+PART B. white coffee mug with red dot on left and drifting steam throughout. Start at the reference bottom left, immediately after this motion: springs awake, rising, red eyes brighten, mouth opens. Top four frames: grins wide with yellow excitement rays. Middle four: rays dissolve into golden twinkles as eyes close in delight. Bottom four: settles into first sleepy smile. End matching reference top left: sleepy half-open eyes by steaming coffee.
+3 2 2 2 3 2 2 2 1 1 1 2 2 3 3 2 3 2 2 1 1 2 2 2
 
 03-GN
-GOOD NIGHT. Cozy sleeping loop, a tiny golden crescent moon overhead. 1 head already resting horizontally on own coils, eyelids drooping. 2 eyes close. 3 sleeping soundly, translucent blue nose bubble inflates. 4 big glimmering sleep bubble, relaxed. 5 bubble pops into blue glints, eyes squeeze shut. 6 sinks peacefully back onto coil. Keep low sleepy silhouette.
-0x7 1x10 2x8 3x10 2x5 3x8 4x3 5x9
+PART A. golden crescent and twinkling stars overhead throughout. Always curled asleep. Start like reference upper left: head resting flat on coil with one eye drowsy. Top four frames: slow blink, eye droops shut, breathing. Middle four: sinks deeper, small blue sleep bubble at nose. Bottom four: bubble inflates. End like the reference bottom left.
+PART B. golden crescent and twinkling stars overhead throughout. Always curled asleep. Start at the reference bottom left, immediately after this motion: bubble inflates. Top four frames: sleep bubble grows round and wobbles. Middle four: bubble shrinks, pops into tiny droplets. Bottom four: snout twitches then eye cracks open. End matching reference top left: head resting flat on coil with one eye drowsy.
+3 3 3 3 2 2 3 2 2 3 2 2 3 3 3 2 2 2 2 2 3 3 2 3
 
 04-LOL
-LAUGHING SO HARD YOU CRY. 1 huge toothy grin. 2 scrunches face low. 3 head thrown backward laughing, eyes shut. 4 open mouth roaring with laughter, enormous stylized blue tears spraying sideways in arcs, eyes shut like chevrons. 5 doubles forward laughing, tears still flying out. 6 cheeky grin with little tears. Big comedic exaggeration.
-0x5 1x4 2x5 3x6 4x4 3x5 4x4 3x6 4x4 5x5
+LOL part A. A smile grows into hysterical laughter. Top four frames: start from the open-eyed, happy smile upper left in reference. Gradually dip head down a little more in each drawing, eyes narrowing and smile widening until eyes squeeze shut, just like upper middle pose. Middle four: eyes remain closed, neck rises progressively, smoothly roll the head back and open the laughing mouth from small to wide. Bottom four: throw head back further roaring with laughter, eyes curved tightly shut, two small bright blue tears build up at cheeks and gradually spray out sideways as in reference bottom left. End on a big head-back uproarious laugh with big tears spraying out left and right. No text or comic signs.
+LOL part B. Start at the reference's lower LEFT pose, head thrown back, eyes squeezed SHUT and huge laughing mouth with blue tears spraying on both sides. Top four poses: gradual progression from that big laugh rolling the head forwards towards the viewer as tears arc farther out, scarf trails to right. Middle four: bows down lower with each laugh, head ducks deep and eyes clenched shut, mouth grinning wide, tears still flying out, toward the bent low pose at bottom center in reference. Bottom four: progressively brings head back up, reopens eyes and calms down to a happy warm open-mouth smile. Tears dwindle to tiny droplets then disappear by final pose which matches top left of reference. No text or comic signs.
+4 2 2 2 1 1 1 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 3
 
 05-Love
-FALLING IN LOVE. 1 eager smile. 2 blush and squeeze eyes shut. 3 opens eyes as TWO BIG CORAL HEARTS replacing eyes. 4 head swoons to the side, big heart eyes, huge happy smile and red hearts popping around head. 5 heart eyes, hearts drift upwards. 6 smitten blushing soft smile.
-0x5 1x4 2x5 3x9 4x7 3x6 4x5 5x7
+PART A. pink hearts only. Start like reference upper left: soft smile. Top four frames: cheeks flush red, shy eyes slowly close. Middle four: raises head with dawning smile and red heart eyes. Bottom four: big open mouth joy as little hearts appear. End like the reference bottom left.
+PART B. pink hearts only. Start at the reference bottom left, immediately after this motion: big open mouth joy as little hearts appear. Top four frames: red heart eyes, floating hearts fly up both sides. Middle four: eyelids squeeze, head tips forward as hearts drift away. Bottom four: warm blushing smile reopens eyes. End matching reference top left: soft smile.
+3 2 2 2 3 2 2 2 1 1 1 2 2 3 3 2 3 2 2 1 1 2 2 2
 
 06-Sobbing
-DEVASTATED UGLY CRY. 1 quivering downturned lip, huge glistening eyes. 2 looks up, tears well. 3 wailing, throws head back. 4 enormous gushing cyan streams of tears flowing down BOTH cheeks, mouth wide crying. 5 doubles over with tear puddle on coil. 6 sad trembling big wet eyes, little drops.
-0x6 1x5 2x5 3x9 4x5 3x8 4x4 5x6
+PART A. blue stylized tears. Start like reference upper left: quivering frown, watery eyes. Top four frames: tears well up in eyes, chin trembles. Middle four: tilts head back and opens mouth to wail. Bottom four: throws head back, tears pour out in arcs. End like the reference bottom left.
+PART B. blue stylized tears. Start at the reference bottom left, immediately after this motion: throws head back, tears pour out in arcs. Top four frames: wide crying mouth with two cascading blue fountains splashing on coil. Middle four: bows down, eyes squeeze shut, crying diminishes. Bottom four: lifts wet face, lips tremble. End matching reference top left: quivering frown, watery eyes.
+3 2 2 2 3 2 2 2 1 1 1 2 2 3 3 2 3 2 2 1 1 2 2 2
 
 07-Rage
-FURIOUS anime rage. 1 furious glare, teeth grit. 2 coils lower, red anger vein popping. 3 rears up snarling. 4 EXPLODES in rage with jagged red-orange fire flaring up on both sides, roaring mouth with fangs, eyes white-hot. 5 teeth clenched, steam from nostrils, sparks. 6 death stare, tiny steam wisps.
-0x6 1x5 2x3 3x10 2x3 3x6 4x6 5x9
+RAGE part A. He winds up and explodes in anger. Top four: start like reference top left, fiery glare, clenched teeth, steadily compresses neck downwards by a little in each pose, red anger vein on brow progressively forming. Middle four: from crouching pose top center of reference, brow furrows, jaw starts to open showing fangs, then springs upright in small steps, mouth wider in each pose, scarf trails behind. Bottom four: extend neck up into an angry roar. Eyes go white hot. Orange and yellow flame tongues emerge behind coil on sides, growing from small to tall. Last frame should match the blazing roaring pose at bottom left of reference. Keep flames compact inside cell.
+RAGE part B. Start from full rage roaring pose lower left of reference. Top four poses: wide open roaring fanged mouth, blazing glowing white eyes. Bright red yellow orange flames on sides of body LICK and FLICKER and change shape each drawing, scarf blows back. Middle four: flames shrink down into sparks and disappear, jaw closes in stages into gritted snarling teeth, red pupils come back, dips head forward as a tiny white puff of steam starts from nose. Bottom four: shoots quick jets of WHITE STEAM out of nostrils, puffs billow out and dissipate, eyes glaring, head slowly goes back to starting angry stare and clenched teeth like top left reference. No text.
+3 2 2 3 2 1 1 2 2 2 2 2 2 2 2 2 2 2 1 2 2 2 2 3
 
 08-Shocked
-UTTER SHOCK anime reaction. 1 wary. 2 looks suddenly up. 3 jerks back eyes growing huge. 4 head recoils, comically gigantic round white eyes with pinprick pupils, jaw drops impossibly open, three yellow alarm rays at left. 5 still stunned with trembling jaw and single blue sweat drop. 6 bewildered wide eyes, mouth a tiny O.
-0x6 1x3 2x3 3x14 4x9 5x13
+PART A. cartoon shock. Start like reference upper left: stern gaze. Top four frames: eyes widen slowly and head pulls back in surprise. Middle four: neck stretches up and mouth opens. Bottom four: jaw drops, comically enormous white eyes with tiny dots. End like the reference bottom left.
+PART B. cartoon shock. Start at the reference bottom left, immediately after this motion: jaw drops, comically enormous white eyes with tiny dots. Top four frames: wide-eyed scream with yellow comic rays on left. Middle four: snaps mouth smaller, sweat drop falls, wide eyes. Bottom four: stunned small o mouth closes, normal eyes return. End matching reference top left: stern gaze.
+3 2 2 2 3 2 2 2 1 1 1 2 2 3 3 2 3 2 2 1 1 2 2 2
 
 09-Facepalm
-FACEPALM using own tail. 1 done-with-this deadpan. 2 rolls eyes, tip of tail rises. 3 long black tail arcs up toward face. 4 FACEPALM slaps curved side of own tail across forehead above eyes, red impact ticks, eyes squeezed shut. 5 drags tail down face as head bows. 6 tail drops, head still low, exasperated. No hands.
-0x6 1x4 2x3 3x12 4x8 5x15
+PART A. a continuous single attached tail acts as hand. Keep base fixed. Start like reference upper left: unimpressed stare. Top four frames: eyes roll upward, tip of tail lifts on right. Middle four: tail rises behind head, eyelids narrow. Bottom four: tail sweeps high and touches forehead. End like the reference bottom left.
+PART B. a continuous single attached tail acts as hand. Keep base fixed. Start at the reference bottom left, immediately after this motion: tail sweeps high and touches forehead. Top four frames: facepalm with tip of own tail across face, red impact ticks. Middle four: head bows into tail, eyes squeezed shut. Bottom four: tail retreats smoothly to right and head rises. End matching reference top left: unimpressed stare.
+3 2 2 2 2 2 1 1 2 2 1 2 3 2 3 3 2 2 2 1 2 2 2 2
 
 10-Side-Eye
-SUSPICIOUS SIDE EYE. 1 front-facing, bored mouth. 2 blinks. 3 both pupils glance hard to left under half-closed lids. 4 extreme judgmental side eye toward viewer left with one raised eyebrow, head turned slightly away, three small dark suspicion ticks. 5 eyes roll upward. 6 settles deadpan, unimpressed. Dry and restrained.
-0x6 1x3 2x6 3x16 4x7 5x10
+PART A. subtle exaggerated eyebrow acting. Start like reference upper left: flat deadpan stare. Top four frames: half closes both eyes and raises a brow. Middle four: pupils slide upward slowly. Bottom four: long eye roll into a squint. End like the reference bottom left.
+PART B. subtle exaggerated eyebrow acting. Start at the reference bottom left, immediately after this motion: long eye roll into a squint. Top four frames: eyes shut tight briefly with little black accent ticks. Middle four: one lid slowly rises to reveal suspicious side glance. Bottom four: both lids half open, skeptical gaze returns to center. End matching reference top left: flat deadpan stare.
+3 2 2 2 2 2 2 2 1 2 2 2 2 3 2 2 2 2 1 2 2 2 2 2
 
 11-Thinking
-HMMM detective pondering. 1 curious frown. 2 raises tail tip. 3 rests chin on tip of tail. 4 squints one eye looking up, chin tapping black tail, a giant red question mark appears beside head. 5 head tilts the opposite way and question mark bounces. 6 skeptical raised brow. Only punctuation allowed is the question mark.
-0x5 1x4 2x5 3x11 4x8 3x7 5x8
+PART A. one single attached tail only. Start like reference upper left: thoughtful frown. Top four frames: eyes dart down, tail curls up from left side. Middle four: tail tip comes to rest under chin. Bottom four: pensive squint, chin on tail, red question mark appears. End like the reference bottom left.
+PART B. one single attached tail only. Start at the reference bottom left, immediately after this motion: pensive squint, chin on tail, red question mark appears. Top four frames: big red question mark, head tilts to side. Middle four: doubtful gaze down, mark shrinks into dots. Bottom four: tail lowers, raises head to frown. End matching reference top left: thoughtful frown.
+3 2 2 2 2 2 1 1 2 2 1 2 3 2 3 3 2 2 2 1 2 2 2 2
 
 12-Panic
-PANICKED nervous sweating. 1 forced awkward grin with a sweat bead. 2 darts eyes left. 3 whips head right, embarrassed gritted teeth, droplets. 4 streams of oversized bright cyan anime sweat droplets radiate off head, nervous fake smile and terrified wide eyes with dark stress lines. 5 darts head left spraying sweat. 6 shaky worried grimace.
-0x6 1x4 2x4 1x4 2x4 3x10 4x6 5x10
+PART A. blue droplets. Start like reference upper left: worried teeth clenched. Top four frames: sweats, small droplets emerge, eyes widen. Middle four: looks side to side nervously. Bottom four: head turns, mouth opens in panic, blue sweat beads fly. End like the reference bottom left.
+PART B. blue droplets. Start at the reference bottom left, immediately after this motion: head turns, mouth opens in panic, blue sweat beads fly. Top four frames: comical wide terrified grin, multiple sweat drops. Middle four: flinches back and turns, sweat falls. Bottom four: shivers then settles into nervous stare. End matching reference top left: worried teeth clenched.
+3 2 2 2 3 2 2 2 1 1 1 2 2 3 3 2 3 2 2 1 1 2 2 2
 
 13-Deal-With-It
-DEAL WITH IT. 1 supremely confident smirk. 2 dark black pixelated sunglasses with bright white pixel reflections descend from just above brow. 3 sunglasses landing over eyes. 4 chin tilted up, sunglasses fully on, cool grin, star glint flares on the left lens. 5 glint streaks to other lens. 6 smug smile, sunglasses stay on.
-0x8 1x3 2x4 3x9 4x6 5x18
+PART A. pixel sunglasses with two white highlights like reference. Start like reference upper left: confident smirk without glasses. Top four frames: pixel sunglasses slide down from top of forehead. Middle four: black shades land over eyes with a little bounce. Bottom four: snout tilts up, cool smile deepens. End like the reference bottom left.
+PART B. pixel sunglasses with two white highlights like reference. Start at the reference bottom left, immediately after this motion: snout tilts up, cool smile deepens. Top four frames: angular pixel shades, red glint sweeps across lens. Middle four: lowers head, smirking behind shades. Bottom four: shades slide back upward to reveal eyes. End matching reference top left: confident smirk without glasses.
+3 2 2 2 2 2 1 1 2 2 1 2 3 2 3 3 2 2 2 1 2 2 2 2
 
 14-This-Is-Fine
-THIS IS FINE deadpan meme. A small ceramic teacup sits inside coil on left. 1 unsettling calm tiny smile and blank dot eyes, tiny flames on both sides. 2 flames grow. 3 orange fire rises behind him. 4 both sides engulfed in tall stylized orange and red flames, snake still forcing a calm hollow smile, single sweat bead. 5 blinks surrounded by flames. 6 flames subside to small ones, awkward smile. Fire isolated within silhouette.
-0x7 1x5 2x7 3x12 4x3 3x6 5x8
+PART A. small teacup on left throughout. Contain flames inside every cell with generous margin. Start like reference upper left: strained smile, tiny flame beside steaming teacup. Top four frames: small orange flames flicker, widen behind coil. Middle four: fire climbs past shoulders, forced calm. Bottom four: full wall of fire behind, fixed worried smile. End like the reference bottom left.
+PART B. small teacup on left throughout. Contain flames inside every cell with generous margin. Start at the reference bottom left, immediately after this motion: full wall of fire behind, fixed worried smile. Top four frames: nervous twitching grin and bead of sweat in bright flames. Middle four: eyes squeeze shut as fire subsides to embers. Bottom four: eyes reopen, fire shrinks to little flame. End matching reference top left: strained smile, tiny flame beside steaming teacup.
+3 2 2 2 3 2 2 2 1 1 1 2 2 3 3 2 3 2 2 1 1 2 2 2
 
 15-LFG
-LIFT OFF rocket ride. Snake coiled around a cute small white and red rocket pointing diagonally upper right, fully visible including fin and engine, riding it in all frames. 1 eager. 2 hunkers down. 3 rocket ignites. 4 triumphant laughing snake streaking up toward right, fiery golden exhaust plume and white speed ticks, scarf flies backwards. 5 rocket banks slightly. 6 settles with little smoke poofs.
-0x6 1x6 2x4 3x8 4x5 3x6 4x5 5x8
+PART A. snake wrapped around the SAME silver rocket pointing up right in every cel, maintain rocket size and position, exhaust fully inside margins. Start like reference upper left: poised on rocket, cocky grin. Top four frames: crouches over rocket, scarf lifts. Middle four: tongue flicks and engine ignites. Bottom four: springs up, mouth opens, orange exhaust grows. End like the reference bottom left.
+PART B. snake wrapped around the SAME silver rocket pointing up right in every cel, maintain rocket size and position, exhaust fully inside margins. Start at the reference bottom left, immediately after this motion: springs up, mouth opens, orange exhaust grows. Top four frames: wide open cheering laugh and exhaust bursts long. Middle four: head tips forward, flame tapers with speed streaks. Bottom four: grins and tiny smoke puffs vanish. End matching reference top left: poised on rocket, cocky grin.
+3 2 2 2 3 2 2 2 1 1 1 2 2 3 3 2 3 2 2 1 1 2 2 2
 
 16-Bullish
-PUMP green chart meme. 1 hopeful little grin in front of two tiny green bars. 2 eyes track bars. 3 glowing jade ascending candlesticks emerge behind left side. 4 thrilled enormous grin with green glint in eyes, bold vivid green zigzag arrow shoots up diagonally behind snake ending above head, rising green chart. 5 gleeful bouncing, arrow sparkles. 6 proud satisfied grin. Graphic, chunky and readable, no numbers.
-0x6 1x5 2x5 3x10 4x6 3x6 5x10
+PART A. green chart left of face. Start like reference upper left: smile beside two small green chart bars. Top four frames: bars grow one by one. Middle four: luminous green chart rises, arrow starts. Bottom four: steep upward arrow extends, mouth opens to cheer. End like the reference bottom left.
+PART B. green chart left of face. Start at the reference bottom left, immediately after this motion: steep upward arrow extends, mouth opens to cheer. Top four frames: huge happy grin with rising neon green arrow and bars. Middle four: eyes squeeze shut, golden green sparkles fly. Bottom four: arrow vanishes as bars drop back to two, smile returns. End matching reference top left: smile beside two small green chart bars.
+3 2 2 2 3 2 2 2 1 1 1 2 2 3 3 2 3 2 2 1 1 2 2 2
 
 17-Rekt
-CRASH chart disaster. 1 watches a small red chart to left. 2 eyes widen. 3 bright red candlesticks plummet, red jagged arrow hurtles DOWN beside head. 4 head flops flat onto own coil in total defeat, cartoon X eyes, tongue out, huge down-pointing red zigzag arrow, impact burst. 5 stays flattened, two little golden stars orbit. 6 weakly lifts head dizzy. Graphic chunky shapes.
-0x7 1x5 2x3 3x10 4x12 5x11
+PART A. compact chart at left, bold red crash arrow above head only at impact. Start like reference upper left: watching red chart with a frown. Top four frames: candles drop, eyes widen. Middle four: large red downward zigzag arrow emerges, recoils. Bottom four: red arrow crashes down, snake starts to collapse. End like the reference bottom left.
+PART B. compact chart at left, bold red crash arrow above head only at impact. Start at the reference bottom left, immediately after this motion: red arrow crashes down, snake starts to collapse. Top four frames: flattened on coil, X eyes tongue out and circling stars. Middle four: stars fade, dazed opens eyes. Bottom four: slowly rises and chart reappears. End matching reference top left: watching red chart with a frown.
+3 2 2 2 3 2 2 2 1 1 1 2 2 3 3 2 3 2 2 1 1 2 2 2
 
 18-Diamond-Hands
-HOLD THE DIAMOND. Huge luminous cyan faceted cut diamond nestled securely in front center of coil in ALL cels. 1 protective stare. 2 curls tightly around diamond. 3 diamond flashes icy white. 4 defiant determined toothy smirk, diamond sparkling with big white stars and cyan facets, hugging it with body. 5 winks as diamond glints. 6 protective grin.
-0x7 1x5 2x4 3x10 4x6 3x7 5x9
+PART A. large cyan diamond in front inside coil throughout. Start like reference upper left: determined grin guarding cyan diamond. Top four frames: curls coil tighter around gem. Middle four: gem shines and blue light on face. Bottom four: bright white highlight streaks over diamond. End like the reference bottom left.
+PART B. large cyan diamond in front inside coil throughout. Start at the reference bottom left, immediately after this motion: bright white highlight streaks over diamond. Top four frames: diamond shines brilliantly, confident toothy grin. Middle four: glints fly away, eyes close in satisfaction. Bottom four: eyes reopen as sparkle fades. End matching reference top left: determined grin guarding cyan diamond.
+3 2 2 2 2 2 2 2 1 2 2 2 2 3 2 2 2 2 1 2 2 2 2 2
 
 19-Popcorn
-WATCHING DRAMA UNFOLD. 1 amused snake behind a boldly red and white vertical striped popcorn bucket nestled into coil. 2 leans into popcorn. 3 pops up tossing a few golden popcorn kernels. 4 laughing cheekily while catching one airborne popcorn in open mouth. 5 cheeks puff chewing and gives side eye. 6 smirk. Bucket remains throughout.
-0x6 1x5 2x4 3x5 4x6 2x4 3x5 4x6 5x7
+PART A. red and white striped popcorn bucket centered in coil throughout. Start like reference upper left: attentive smile over popcorn bucket. Top four frames: leans down and watches a kernel pop. Middle four: follows popcorn upwards with gaze. Bottom four: mouth opens wide as kernels arc toward mouth. End like the reference bottom left.
+PART B. red and white striped popcorn bucket centered in coil throughout. Start at the reference bottom left, immediately after this motion: mouth opens wide as kernels arc toward mouth. Top four frames: catches popcorn, eyes close and jaw snaps shut. Middle four: cheeks puff out chewing, subtle crunch lines. Bottom four: swallows, pleased smile. End matching reference top left: attentive smile over popcorn bucket.
+3 2 2 2 2 2 1 1 2 2 1 2 3 2 3 3 2 2 2 1 2 2 2 2
 
 20-Yes
-YES approving nod. 1 self assured smile. 2 chin lifts. 3 decisive downward nod eyes squeezed shut. 4 bold green check mark pops beside face, happy resolute approving smile. 5 nods low again. 6 head rises, satisfied grin, green tick. Keep green check bold and readable.
-0x5 1x4 2x5 3x8 4x5 3x8 4x4 5x9
+PART A. emphatic yes. Start like reference upper left: mischievous smile. Top four frames: lifts chin as neck stretches. Middle four: nods down into deep bow, eyes close. Bottom four: head springs up and mouth opens. End like the reference bottom left.
+PART B. emphatic yes. Start at the reference bottom left, immediately after this motion: head springs up and mouth opens. Top four frames: big green check mark pops on left as head bobs proudly. Middle four: second quick affirmative nod with eyes squeezed shut. Bottom four: raises chin, check vanishes, eyes open. End matching reference top left: mischievous smile.
+3 2 2 2 2 2 1 1 2 2 1 2 3 2 3 3 2 2 2 1 2 2 2 2
 
 21-Nope
-NO WAY, emphatic head shake. 1 disapproving stare. 2 head swings to viewer left, eyes closed. 3 swings right scarf trails. 4 bold chunky red X appears next to face as he shakes head hard left, grumpy pout. 5 swings right again with red X. 6 looks straight ahead with stern unamused frown.
-0x6 1x4 2x4 3x5 4x5 3x5 4x5 5x14
+PART A. emphatic refusal. Start like reference upper left: stern stare. Top four frames: closes eyes and swings head left. Middle four: swings head to right, scarf follows. Bottom four: quickly shakes back left with red swishes. End like the reference bottom left.
+PART B. emphatic refusal. Start at the reference bottom left, immediately after this motion: quickly shakes back left with red swishes. Top four frames: red X bursts on left while eyes squeeze shut. Middle four: swings to right again, eyes open. Bottom four: X shrinks as head settles to center. End matching reference top left: stern stare.
+3 2 2 2 2 2 1 1 2 2 1 2 3 2 3 3 2 2 2 1 2 2 2 2
 
 22-Respect
-RESPECT and HONOR. A salute USING POINTED TAIL TIP. 1 upright serious expression. 2 tail sweeps up. 3 pointed black tail tip touches temple. 4 proud military salute with tip of snake tail at brow like a salute, chest raised, tiny sharp gold glint. 5 lowers head in respectful bow. 6 straightens with soft smile, tail down. No hands or arms.
-0x6 1x4 2x5 3x14 4x10 5x9
+PART A. salutes with single attached tail. Start like reference upper left: proud smile. Top four frames: tail rises behind on right toward forehead. Middle four: tail bends to touch brow. Bottom four: holds proud salute with chin lifted. End like the reference bottom left.
+PART B. salutes with single attached tail. Start at the reference bottom left, immediately after this motion: holds proud salute with chin lifted. Top four frames: little gold glint appears at tip of saluting tail. Middle four: tail sweeps down as head bows, eyes shut. Bottom four: raises head, opens eyes. End matching reference top left: proud smile.
+3 2 2 2 2 2 1 1 2 2 1 2 3 2 3 3 2 2 2 1 2 2 2 2
 
 23-Shy
-FLUSTERED SHY BLUSH. 1 surprised soft eyes. 2 cheeks grow rosy pink. 3 looks down, head dips and red scarf rides up to mouth. 4 buries snout in oversized red scarf, huge embarrassed glistening eyes looking up and strong red blush hatching across cheeks. 5 eyes scrunch shyly, two tiny pink hearts. 6 peeks up with timid smile.
-0x6 1x6 2x6 3x10 4x6 3x6 5x8
+PART A. bashful. Start like reference upper left: startled wide red eyes. Top four frames: blush grows on cheeks, glances down. Middle four: dips chin into red scarf. Bottom four: hides nose shyly behind raised scarf. End like the reference bottom left.
+PART B. bashful. Start at the reference bottom left, immediately after this motion: hides nose shyly behind raised scarf. Top four frames: bright blush and pink hearts rise, eyes close. Middle four: peeks up, eyes open, hearts float away. Bottom four: lowers scarf and blush subsides. End matching reference top left: startled wide red eyes.
+3 2 2 2 2 2 2 2 1 2 2 2 2 3 2 2 2 2 1 2 2 2 2 2
 
 24-Kiss
-BLOW A KISS. 1 flirty smile. 2 lowers head slightly with eyes closed. 3 leans forward puckering mouth. 4 blows a single big bright pink heart from lips toward the left while winking. 5 floating heart bursts into smaller hearts. 6 rosy smiling face.
-0x6 1x5 2x5 3x10 4x8 5x14
+PART A. kiss. Start like reference upper left: gentle mischievous smile. Top four frames: eyes close with shy blush. Middle four: turns toward left, puckers lips. Bottom four: winks, leans left blowing tiny pink heart. End like the reference bottom left.
+PART B. kiss. Start at the reference bottom left, immediately after this motion: winks, leans left blowing tiny pink heart. Top four frames: big bright pink kiss heart flies left. Middle four: heart splits into small hearts, opens smiling mouth. Bottom four: hearts fade, soft smile returns. End matching reference top left: gentle mischievous smile.
+3 2 2 2 3 2 2 2 1 1 1 2 2 3 3 2 3 2 2 1 1 2 2 2
 
 25-Mind-Blown
-MIND BLOWN. Keep snake head intact. 1 puzzled. 2 eyes open huge and mouth goes O. 3 bright yellow starburst grows behind top of head. 4 gigantic cartoon golden mushroom cloud explosion billows ABOVE a stunned low crouching snake's head, star-shaped pupils and dropped jaw. 5 grey smoke curls up as snake blinks. 6 amazed, a tiny wisp overhead.
-0x6 1x4 2x3 3x11 4x11 5x13
+PART A. mind blown, small snake with room overhead for explosion entirely within cell. Start like reference upper left: curious tilted gaze. Top four frames: question turns to astonishment, eyes widen. Middle four: jaw drops, golden shock rays appear. Bottom four: small yellow orange explosion blooms just above head. End like the reference bottom left.
+PART B. mind blown, small snake with room overhead for explosion entirely within cell. Start at the reference bottom left, immediately after this motion: small yellow orange explosion blooms just above head. Top four frames: big comic mushroom cloud and starry eyes. Middle four: cloud becomes spiraling pale smoke as eyes close. Bottom four: sparkling eyes reopen, mouth closes. End matching reference top left: curious tilted gaze.
+3 2 2 2 3 2 2 2 1 1 1 2 2 3 3 2 3 2 2 1 1 2 2 2
 
 26-Party
-CELEBRATION PARTY. 1 wears festive little red and gold striped conical party hat, a curled golden paper party blower held in mouth. 2 puffs cheeks. 3 blower extends. 4 blower fully unfurled toward left, eyes smiling shut, a big burst of colorful confetti and gold streamers around head. 5 confetti flutters down and horn retracts. 6 satisfied grin wearing hat.
-0x6 1x5 2x3 3x9 4x6 3x6 4x5 5x8
+PART A. wears little red cone party hat with gold pompom and holds yellow party blower throughout. Start like reference upper left: smiling in party hat, rolled horn in mouth. Top four frames: cheeks inflate slowly, squint. Middle four: horn unrolls toward left. Bottom four: eyes close and horn extends, confetti bursts. End like the reference bottom left.
+PART B. wears little red cone party hat with gold pompom and holds yellow party blower throughout. Start at the reference bottom left, immediately after this motion: eyes close and horn extends, confetti bursts. Top four frames: fully extended party horn, bright confetti showers. Middle four: horn rolls back up as confetti tumbles down. Bottom four: last confetti disappears and grin returns. End matching reference top left: smiling in party hat, rolled horn in mouth.
+3 2 2 2 3 2 2 2 1 1 1 2 2 3 3 2 3 2 2 1 1 2 2 2
 
 27-Waiting
-STILL WAITING. A highly readable little brass hourglass with golden sand stands beside him at viewer left in all frames. 1 bored. 2 glances down at hourglass. 3 slowly droops. 4 head resting flat on own coil, tired half-lidded eyes staring at hourglass. 5 eyes shut, small white sigh puff escapes. 6 eyes open, annoyed and bored.
-0x9 1x6 2x6 3x12 4x7 5x8
+PART A. brass hourglass with golden sand at left throughout. Start like reference upper left: bored waiting stare. Top four frames: glances down at hourglass. Middle four: droops sleepily, chin sinks. Bottom four: lays head flat on coil, eyes half closed. End like the reference bottom left.
+PART B. brass hourglass with golden sand at left throughout. Start at the reference bottom left, immediately after this motion: lays head flat on coil, eyes half closed. Top four frames: exhausted head on coil, eyes close and sigh puff appears. Middle four: puff fades, eyes open in annoyance. Bottom four: neck rises slowly. End matching reference top left: bored waiting stare.
+2 2 2 2 2 2 1 1 1 1 1 2 2 3 2 2 2 2 2 1 1 1 1 2 1 2 1 2 2
 
 28-Builder
-BUILDER MODE. A sleek open grey laptop with a simple plain dark back in front of coiled snake in every cel. 1 intensely focused. 2 face bathed in blue screen light. 3 tail tip rapidly taps keys with little action ticks. 4 intense determined grin with mirrored blue code lines glinting in eyes, tail furiously typing. 5 screen flashes green and a green check pops up. 6 proud grin. No logos or letters on computer.
-0x5 1x4 2x4 3x4 2x4 3x4 2x4 3x4 4x7 5x8
+PART A. open gray laptop in front throughout, no letters. Start like reference upper left: determined stare at open laptop. Top four frames: blue screen light spreads on face. Middle four: tail taps keys with tiny motion marks. Bottom four: grinning intensely in blue light with reflections in eyes. End like the reference bottom left.
+PART B. open gray laptop in front throughout, no letters. Start at the reference bottom left, immediately after this motion: grinning intensely in blue light with reflections in eyes. Top four frames: tail typing quickly, bright screen glows green, check appears. Middle four: proud grin, green check pops and disappears. Bottom four: satisfied wink, returns to focused stare. End matching reference top left: determined stare at open laptop.
+3 2 2 2 2 2 1 1 2 2 1 2 3 2 3 3 2 2 2 1 2 2 2 2
 
 29-Xian-Seal
-ROYAL SEAL REVEAL. 1 looks upward proudly. 2 gentle ceremonial bow. 3 raises chin. 4 handsome regal confident smile, a couple red brush swishes on left. 5 winks. 6 proud calm. Keep the character alone, coiled. A real logo will be staged separately in post-production. DO NOT draw any logos, symbols or boxes.
-0x6 1x6 2x4 3x13 4x8 5x11
+PART A. NO logos or emblems, added later. Start like reference upper left: regal proud upward gaze. Top four frames: dips head ceremonially. Middle four: bows deeply, eyes closed. Bottom four: raises chin as eyes open. End like the reference bottom left.
+PART B. NO logos or emblems, added later. Start at the reference bottom left, immediately after this motion: raises chin as eyes open. Top four frames: handsome grin, red brush swishes at left. Middle four: winks, scarf streams. Bottom four: settles, chin lifts proudly. End matching reference top left: regal proud upward gaze.
+3 2 2 2 2 2 2 2 1 2 2 2 2 3 2 2 2 2 1 2 2 2 2 2
 
 30-Xian-Monogram
-LIGHTNING SUMMONING. 1 focused stare. 2 dips, eyes close. 3 eyes snap open glowing red. 4 raises head defiantly with sharp red and white lightning bolts sparking on either side of head, scarf flies back. 5 smaller sparks and smug grin. 6 relaxes. Keep the character alone, coiled. A real logo will be staged separately in post-production. DO NOT draw any logos, symbols or boxes.
-0x6 1x6 2x4 3x13 4x8 5x11
+PART A. NO logos or emblems, added later. Start like reference upper left: focused stare. Top four frames: head dips, eyelids close. Middle four: eyes snap open and glow red. Bottom four: raises head as red lightning sparks. End like the reference bottom left.
+PART B. NO logos or emblems, added later. Start at the reference bottom left, immediately after this motion: raises head as red lightning sparks. Top four frames: sharp red white lightning bolts, ferocious defiant grin. Middle four: small sparks trail off and smug wink. Bottom four: glow fades, relaxes. End matching reference top left: focused stare.
+3 2 2 2 2 2 1 1 2 2 1 2 3 2 3 3 2 2 2 1 2 2 2 2
