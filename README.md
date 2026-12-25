@@ -1,6 +1,8 @@
-# Xian-Technology
+# xian-tg-sticker
 
-**30 animated Telegram stickers starring Ronin**, Xian’s black viper in a vermilion scarf. Watch him reach for coffee, lose it laughing, or celebrate a successful build.
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+**Xian-Technology: 30 animated Telegram stickers starring Ronin**, Xian’s black viper in a vermilion scarf. Watch him reach for coffee, lose it laughing, or celebrate a successful build.
 
 The second edition uses **24 drawings per reaction**. Follow the tears as they arc through the air in LOL, the flames as they turn to steam in Rage, and the little flash that follows a wink.
 
@@ -48,4 +50,18 @@ Each [source sheet](Source/Sheets/) contains 24 drawings in four columns and six
 
 The [production notes](Source/Production.txt) include the ImageGen prompts, frame timings and finishing steps. The [validation report](Source/QA.csv) records the final file sizes, duration, frame counts and transparent margins. When changing a sticker, check the loop on both light and dark backgrounds and keep its filename consistent across the artwork and emoji guide.
 
-[MIT license](LICENSE) · [Xian Technology](https://github.com/xian-technology)
+## Key Directories
+
+- `Stickers/` — the 30 stickers as WebM files
+- `Source/` — drawings, logos, production notes and the validation report
+- `Preview/` — animated and still previews
+
+## Related Docs
+
+- [AGENTS.md](AGENTS.md) — rules for changing stickers and publishing the pack
+- [Emoji guide](Emoji-guide.txt) — the emoji of each sticker
+- [Xian Technology](https://github.com/xian-technology) — all Xian projects
+
+## License
+
+MIT, see [LICENSE](LICENSE).
